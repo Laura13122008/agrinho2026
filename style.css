@@ -1,0 +1,58 @@
+/* Nova área de jogo com profundidade */
+#stage-area {
+    flex-grow: 1;
+    position: relative;
+    background: #81d4fa; /* Céu */
+    overflow: hidden;
+}
+
+/* Estrada */
+#road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background: #5d4037; /* Cor de terra batida */
+    border-top: 4px solid #4e342e;
+}
+
+.lane-mark {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 10px;
+    background: rgba(255,255,255,0.2);
+    left: 100%; /* Começa na direita */
+    animation: moveRoad 1s linear infinite;
+}
+
+/* Árvores de fundo */
+.tree {
+    position: absolute;
+    bottom: 110px;
+    font-size: 40px;
+    filter: brightness(0.8);
+    left: 100%; /* Começa na direita */
+    animation: moveTrees 15s linear infinite;
+}
+
+/* Animações corrigidas da Direita para a Esquerda */
+@keyframes moveRoad {
+    from { left: 100%; }
+    to { left: -10%; }
+}
+
+@keyframes moveTrees {
+    from { left: 100%; }
+    to { left: -20%; }
+}
+
+#player {
+    position: absolute;
+    bottom: 40px; /* Alinhado na estrada */
+    left: 150px;
+    font-size: 60px;
+    z-index: 20;
+    transform: scaleX(-1); /* Espelha o trator para olhar para frente (direita) */
+    transition: all 0.5s ease;
+}
